@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,28 +11,64 @@
     <header class="header">
       <div class="brand">
         <img src="../../icons/icon32.png" alt="MediaCatcher" class="brand-icon" />
-        <div>
-          <h1>MediaCatcher</h1>
-          <p class="subtitle" id="pageHost">Skanowanie strony...</p>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>MediaCatcher</h1>
+            <span class="host-chip" id="pageHost">Ładowanie...</span>
+          </div>
         </div>
       </div>
+
       <div class="header-actions">
-        <button id="rescanBtn" class="icon-btn" title="Skanuj ponownie stronę">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="viewToggleBtn" class="icon-btn" title="Przełącz widok: Siatka / Lista" aria-label="Przełącz widok">
+          <svg id="viewIconList" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <svg id="viewIconGrid" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </button>
+
+        <button id="themeToggleBtn" class="icon-btn" title="Zmień motyw (Jasny / Ciemny)" aria-label="Zmień motyw">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button id="rescanBtn" class="icon-btn" title="Skanuj stronę ponownie" aria-label="Skanuj ponownie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"></polyline>
             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
           </svg>
         </button>
-        <button id="clearBtn" class="icon-btn" title="Wyczyść bufor sieciowy karty">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+        <button id="clearBtn" class="icon-btn" title="Wyczyść bufor sieciowy karty" aria-label="Wyczyść bufor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
             <path d="M10 11v6"></path>
             <path d="M14 11v6"></path>
           </svg>
         </button>
-        <button id="settingsBtn" class="icon-btn" title="Ustawienia">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+        <button id="settingsBtn" class="icon-btn" title="Ustawienia" aria-label="Ustawienia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
@@ -41,45 +77,59 @@
     </header>
 
     <section id="settingsPanel" class="settings-panel hidden">
-      <div class="setting-row">
-        <label for="hoverToggle">Przycisk "Pobierz" po najechaniu</label>
-        <input type="checkbox" id="hoverToggle" />
-      </div>
-      <div class="setting-row">
-        <label for="minSizeSelect">Ukryj miniatury mniejsze niż</label>
-        <select id="minSizeSelect">
-          <option value="0">Wszystkie rozmiary</option>
-          <option value="64">64 px</option>
-          <option value="150">150 px</option>
-          <option value="300">300 px</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <label for="subfolderInput">Podfolder w Pobranych</label>
-        <input type="text" id="subfolderInput" placeholder="np. MediaCatcher" maxlength="40" />
+      <div class="settings-grid">
+        <label class="setting-row" for="hoverToggle">
+          <span>Przycisk „Pobierz” po najechaniu na stronie</span>
+          <input type="checkbox" id="hoverToggle" class="ui-checkbox" />
+        </label>
+        <div class="setting-row">
+          <label for="minSizeSelect">Ukryj grafiki mniejsze niż</label>
+          <select id="minSizeSelect">
+            <option value="0">Wszystkie rozmiary</option>
+            <option value="64">64 px</option>
+            <option value="150">150 px</option>
+            <option value="300">300 px</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="subfolderInput">Folder docelowy w Pobranych</label>
+          <input type="text" id="subfolderInput" placeholder="np. MediaCatcher" maxlength="40" />
+        </div>
       </div>
     </section>
 
-    <div class="controls">
+    <div class="toolbar">
       <div class="tabs" role="tablist">
-        <button class="tab active" data-filter="all">Wszystkie <span id="countAll" class="pill">0</span></button>
-        <button class="tab" data-filter="video">Wideo <span id="countVideo" class="pill">0</span></button>
-        <button class="tab" data-filter="image">Zdjęcia <span id="countImage" class="pill">0</span></button>
+        <button class="tab active" data-filter="all">
+          Wszystkie <span id="countAll" class="tab-count">0</span>
+        </button>
+        <button class="tab" data-filter="video">
+          Wideo <span id="countVideo" class="tab-count">0</span>
+        </button>
+        <button class="tab" data-filter="image">
+          Zdjęcia <span id="countImage" class="tab-count">0</span>
+        </button>
       </div>
-      <div class="search-row">
-        <input type="search" id="searchInput" placeholder="Filtruj po nazwie, formacie lub URL..." />
-        <label class="select-all-label" title="Zaznacz wszystkie widoczne">
-          <input type="checkbox" id="selectAllCheckbox" />
-          <span>Wszystkie</span>
-        </label>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Szukaj po nazwie, formacie lub adresie..." />
       </div>
+
+      <label class="select-all-btn" title="Zaznacz wszystkie widoczne">
+        <input type="checkbox" id="selectAllCheckbox" class="ui-checkbox" />
+        <span>Wszystko</span>
+      </label>
     </div>
 
     <div id="noticeBanner" class="notice-banner hidden"></div>
 
-    <main id="mediaList" class="media-list">
+    <main id="mediaList" class="media-container view-grid">
       <div class="empty-state">
-        <p>Wyszukiwanie multimediów na stronie...</p>
+        <p class="empty-title">Szukanie multimediów na stronie…</p>
       </div>
     </main>
 
@@ -89,6 +139,30 @@
         Pobierz zaznaczone (0)
       </button>
     </footer>
+  </div>
+
+  <!-- Quick Preview Lightbox -->
+  <div id="previewModal" class="preview-modal hidden" role="dialog" aria-modal="true">
+    <div class="preview-backdrop" id="previewBackdrop"></div>
+    <div class="preview-dialog">
+      <div class="preview-header">
+        <span id="previewTitle" class="preview-title">Podgląd</span>
+        <button id="previewCloseBtn" class="icon-btn" title="Zamknij podgląd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="previewStage" class="preview-stage"></div>
+      <div class="preview-footer">
+        <span id="previewMeta" class="preview-meta"></span>
+        <div class="preview-actions">
+          <button id="previewCopyBtn" class="secondary-btn">Kopiuj URL</button>
+          <button id="previewDownloadBtn" class="primary-btn">Pobierz plik</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="../shared/media-utils.js"></script>

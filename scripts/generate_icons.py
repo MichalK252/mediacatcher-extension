@@ -58,11 +58,11 @@ def render_icon(size):
 
                 bg_alpha = max(0.0, min(1.0, 0.5 - bg_dist * size * 0.5))
 
-                # Indigo -> Pink gradient
-                t = max(0.0, min(1.0, (nx + ny + 1.6) / 3.2))
-                br = 79 + t * (236 - 79)
-                bg = 70 + t * (72 - 70)
-                bb = 229 + t * (153 - 229)
+                # Subtle matte graphite gradient
+                t = max(0.0, min(1.0, (ny + 1.0) * 0.5))
+                br = 38 - t * 14
+                bg = 40 - t * 14
+                bb = 47 - t * 14
 
                 # White downward download arrow + tray
                 d_shaft = sd_segment(nx, ny, 0.0, -0.42, 0.0, 0.20)

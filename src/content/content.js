@@ -239,22 +239,23 @@
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 6px 11px;
-          border-radius: 999px;
-          border: 1px solid rgba(255,255,255,0.22);
-          background: rgba(17, 24, 39, 0.88);
+          padding: 7px 12px;
+          border-radius: 8px;
+          border: 1px solid rgba(255,255,255,0.16);
+          background: rgba(20, 21, 24, 0.9);
           backdrop-filter: blur(8px);
-          color: #f9fafb;
-          font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-          font-size: 12px;
+          color: #f3f4f6;
+          font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+          font-size: 12.5px;
           font-weight: 600;
           line-height: 1;
           cursor: pointer;
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-          transition: transform 0.14s ease, background 0.14s ease;
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+          transition: transform 0.12s ease, background 0.12s ease;
         }
         .mc-btn:hover {
-          background: #4f46e5;
+          background: #2563eb;
+          border-color: rgba(255,255,255,0.28);
           transform: translateY(-1px);
         }
         .mc-btn.done {
