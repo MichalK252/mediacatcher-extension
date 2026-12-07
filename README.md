@@ -16,12 +16,19 @@ Wtyczka do przeglądarek opartych na Chromium (Google Chrome, Microsoft Edge, Br
   - Brak omijania zabezpieczeń DRM (EME/Widevine) — chronione strumienie są pomijane z czytelnym komunikatem dla użytkownika.
   - Brak wysyłania danych na zewnętrzne serwery — cała analiza odbywa się lokalnie w przeglądarce (`chrome.storage.session` i `chrome.storage.local`).
 
-## Instalacja lokalna (Tryb programisty)
-1. Otwórz w Chrome adres `chrome://extensions/` (w Edge: `edge://extensions/`).
-2. Włącz **Tryb programisty** (*Developer mode*) w prawym górnym rogu.
-3. Kliknij **Załaduj rozpakowane** (*Load unpacked*).
-4. Wskaż katalog projektu `video_downloader` (ten, w którym znajduje się plik `manifest.json`).
-5. Przypnij ikonę **MediaCatcher** do paska narzędzi.
+## Instalacja z GitHub Releases (za darmo, bez Chrome Web Store)
+1. Wejdź do zakładki **[Releases](https://github.com/MichalK252/mediacatcher-extension/releases)** i pobierz plik `mediacatcher-v1.0.0.zip`.
+2. Rozpakuj pobrane archiwum `.zip` do dowolnego folderu (np. `MediaCatcher`).
+3. Otwórz w Chrome adres `chrome://extensions/` (w Edge: `edge://extensions/`, w Brave: `brave://extensions/`).
+4. Włącz **Tryb programisty** (*Developer mode*) w prawym górnym rogu.
+5. Kliknij **Załaduj rozpakowane** (*Load unpacked*) i wskaż rozpakowany folder (ten z plikiem `manifest.json`).
+6. Przypnij ikonę **MediaCatcher** do paska narzędzi.
+
+> **Wskazówka:** Nie usuwaj rozpakowanego folderu po zainstalowaniu — Chrome wczytuje z niego pliki wtyczki.
+
+## Instalacja z kodu źródłowego (dla deweloperów)
+1. Sklonuj repozytorium: `git clone https://github.com/MichalK252/mediacatcher-extension.git`
+2. Otwórz `chrome://extensions/`, włącz **Tryb programisty**, kliknij **Załaduj rozpakowane** i wskaż sklonowany folder.
 
 ## Testy
 Wymagany Node.js (v20+):
