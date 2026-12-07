@@ -258,8 +258,9 @@
     area.className = 'preview-area';
     area.title = 'Kliknij, aby powiększyć';
 
-    const checkWrap = document.createElement('div');
+    const checkWrap = document.createElement('label');
     checkWrap.className = 'card-check-wrap';
+    checkWrap.title = 'Zaznacz';
     checkWrap.addEventListener('click', (e) => e.stopPropagation());
     checkWrap.appendChild(checkbox);
     area.appendChild(checkWrap);
